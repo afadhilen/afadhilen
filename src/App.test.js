@@ -25,6 +25,12 @@ test('portfolio lists every project, publication and article', () => {
   expect(shown).toEqual([...projects, ...publications, ...articles].map((item) => item.title))
 })
 
+test('hidden projects are not shown', () => {
+  visit('/porto')
+  expect(screen.getByRole('heading', { name: 'Bab Satu' })).toBeInTheDocument()
+  expect(screen.queryByText('Terik JKT48')).not.toBeInTheDocument()
+})
+
 test('every publication credits me', () => {
   visit('/porto')
   expect(screen.getAllByText(/^Ahmad Fadhil N(aswir)?$/, { selector: 'strong' })).toHaveLength(publications.length)

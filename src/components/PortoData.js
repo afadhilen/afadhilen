@@ -1,7 +1,15 @@
 // Everything shown on the portfolio page lives here.
 // To add an item, copy an existing entry; lists render in the order written.
+// Set `hidden: true` on a project to keep it here without showing it.
 
-export const projects = [
+const allProjects = [
+  {
+    title: 'Bab Satu',
+    desc: 'A social platform for writing and reading novels, in Indonesian and English. Writers publish chapter by chapter with drafts and autosave, see reader statistics, and export their novel as EPUB or PDF.',
+    img: '/porto/babsatu.jpg',
+    tech: ['Node.js', 'Express', 'SQLite', 'JavaScript'],
+    note: 'Private project',
+  },
   {
     title: 'D&D Character Sheet',
     desc: 'An interactive Dungeons & Dragons character sheet: create a character, track stats, hit points and equipment, and lock the sheet while you play. Characters are saved in the browser.',
@@ -24,6 +32,7 @@ export const projects = [
   },
   {
     title: 'Terik JKT48',
+    hidden: true,
     desc: 'A fan-made guessing game for JKT48 listeners: read a snippet of the lyrics and name the song, with separate modes for newer and classic eras.',
     img: '/porto/porto3.png',
     tech: ['Web app'],
@@ -52,6 +61,8 @@ export const projects = [
     code: 'https://github.com/afadhilen/todo-react',
   },
 ]
+
+export const projects = allProjects.filter((project) => !project.hidden)
 
 // `authors` is written as printed on the paper; names in SELF are highlighted.
 export const SELF = ['Ahmad Fadhil Naswir', 'Ahmad Fadhil N']

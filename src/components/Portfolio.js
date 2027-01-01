@@ -15,7 +15,7 @@ function ExternalLink({ href, label, className, children }) {
   )
 }
 
-function ProjectCard({ title, desc, img, tech, live, code }) {
+function ProjectCard({ title, desc, img, tech, live, code, note }) {
   return (
     <li className="card card-compact bg-base-200 shadow-xl">
       <figure className="aspect-[16/10] bg-base-300">
@@ -37,7 +37,8 @@ function ProjectCard({ title, desc, img, tech, live, code }) {
             </li>
           ))}
         </ul>
-        <div className="card-actions justify-end">
+        <div className="card-actions justify-end items-center">
+          {note && <span className="text-sm italic">{note}</span>}
           {code && (
             <ExternalLink href={code} label={`${title} source code`} className="btn btn-sm btn-outline">
               Code
