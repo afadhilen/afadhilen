@@ -7,7 +7,7 @@ import AnimationRoutes from './components/AnimationRoutes'
 function App() {
   return (
     <Router>
-      <div className="App font-mono">
+      <div className="font-mono min-h-screen flex flex-col">
         <Navbar />
         <AnimationRoutes />
       </div>

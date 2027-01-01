@@ -1,73 +1,147 @@
-import { motion } from 'framer-motion'
-import portoData from './PortoData'
-function Portofolio() {
+import Page from './Page'
+import { articles, projects, publications, SELF } from './PortoData'
+
+const sections = [
+  { id: 'projects', label: 'Projects' },
+  { id: 'publications', label: 'Publications' },
+  { id: 'articles', label: 'Articles' },
+]
+
+function ExternalLink({ href, label, className, children }) {
   return (
-    <motion.div
-      className="flex flex-div flex-col justify-center items-center"
-      initial={{ opacity: 0, scale: 0.5 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 1 }}
-      transition={{
-        duration: 0.8,
-        delay: 0.5,
-        ease: [0, 0.71, 0.2, 1.01],
-      }}>
-      <div className="text-4xl">My Recent Works</div>
-      <p className="text-xs">Here are a few projects/publications I've worked on recently</p>
-      <div className="divider"></div>
-      <h2 className="text-2xl">Writing</h2>
-      <div className="grid grid-cols-2 gap-6 mt-10">
-        {portoData.map((porto, index) => (
-          <div
-            className="card card-compact w-96 shadow-xl hover:scale-105 transition-transform duration-300"
-            key={index}>
-            {porto.type == 1 && (
-              <>
-                <figure>
-                  <img src={porto.img} style={{ width: '384px', height: '240px' }} alt="academic" />
-                </figure>
-                <div className="card-body">
-                  <h2 className="card-title justify-center">{porto.title}</h2>
-                  <p className="text-justify">{porto.desc}</p>
-                  <div className="card-actions justify-end">
-                    <a href={porto.url} target="_blank" rel="noopener noreferrer">
-                      <button className="btn btn-primary">Visit</button>
-                    </a>
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
-        ))}
-      </div>
-      <div className="divider"></div>
-      <h2 className="text-2xl">Web Development</h2>
-      <div className="grid grid-cols-3 gap-6 mt-10 justify-center">
-        {portoData.map((porto, index) => (
-          <>
-            {porto.type == 2 && (
-              <div
-                className="card card-compact w-96 shadow-xl hover:scale-105 transition-transform duration-300"
-                key={index}>
-                <figure>
-                  <img src={porto.img} style={{ width: '384px', height: '240px' }} alt="web" />
-                </figure>
-                <div className="card-body">
-                  <h2 className="card-title justify-center">{porto.title}</h2>
-                  <p className="text-justify">{porto.desc}</p>
-                  <div className="card-actions justify-end">
-                    <a href={porto.url} target="_blank" rel="noopener noreferrer">
-                      <button className="btn btn-primary">Visit</button>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            )}
-          </>
-        ))}
-      </div>
-    </motion.div>
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={className}>
+      {children}
+    </a>
   )
 }
 
-export default Portofolio
+function ProjectCard({ title, desc, img, tech, live, code }) {
+  return (
+    <li className="card card-compact bg-base-200 shadow-xl">
+      <figure className="aspect-[16/10] bg-base-300">
+        {img ? (
+          <img src={img} alt={`Screenshot of ${title}`} loading="lazy" className="w-full h-full object-cover object-top" />
+        ) : (
+          <span aria-hidden="true" className="text-3xl font-bold">
+            {tech[0]}
+          </span>
+        )}
+      </figure>
+      <div className="card-body">
+        <h3 className="card-title">{title}</h3>
+        <p>{desc}</p>
+        <ul className="flex flex-wrap gap-2 my-2" aria-label="Built with">
+          {tech.map((name) => (
+            <li key={name} className="badge badge-outline">
+              {name}
+            </li>
+          ))}
+        </ul>
+        <div className="card-actions justify-end">
+          {code && (
+            <ExternalLink href={code} label={`${title} source code`} className="btn btn-sm btn-outline">
+              Code
+            </ExternalLink>
+          )}
+          {live && (
+            <ExternalLink href={live} label={`Visit ${title}`} className="btn btn-sm btn-primary">
+              Visit
+            </ExternalLink>
+          )}
+        </div>
+      </div>
+    </li>
+  )
+}
+
+function Publication({ title, authors, venue, year, topic, summary, url }) {
+  return (
+    <li className="py-6 grid gap-2 sm:grid-cols-[5rem_1fr]">
+      <div className="text-xl font-bold">{year}</div>
+      <div>
+        <h3 className="text-lg font-bold">
+          <ExternalLink href={url} className="link link-hover">
+            {title}
+          </ExternalLink>
+        </h3>
+        <p className="text-sm mt-1">
+          {authors.map((author, index) => (
+            <span key={author}>
+              {index > 0 && ', '}
+              {SELF.includes(author) ? <strong className="underline">{author}</strong> : author}
+            </span>
+          ))}
+        </p>
+        <p className="text-sm italic mt-1">{venue}</p>
+        <p className="mt-2">{summary}</p>
+        <span className="badge badge-outline mt-3">{topic}</span>
+      </div>
+    </li>
+  )
+}
+
+function ArticleCard({ title, desc, img, url }) {
+  return (
+    <li className="card card-compact bg-base-200 shadow-xl">
+      <figure className="aspect-[16/10] bg-base-300">
+        <img src={img} alt="" loading="lazy" className="w-full h-full object-cover" />
+      </figure>
+      <div className="card-body">
+        <h3 className="card-title">{title}</h3>
+        <p>{desc}</p>
+        <div className="card-actions justify-end">
+          <ExternalLink href={url} label={`Read ${title} on Medium`} className="btn btn-sm btn-primary">
+            Read on Medium
+          </ExternalLink>
+        </div>
+      </div>
+    </li>
+  )
+}
+
+function Portfolio() {
+  return (
+    <Page>
+      <header className="text-center">
+        <h1 className="text-4xl">My Works</h1>
+        <p className="mt-2">Things I've built, researched and written.</p>
+        <nav aria-label="Portfolio sections" className="flex flex-wrap justify-center gap-2 mt-6">
+          {sections.map(({ id, label }) => (
+            <a key={id} href={`#${id}`} className="btn btn-sm btn-outline">
+              {label}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <section id="projects" className="scroll-mt-20 mt-12">
+        <h2 className="text-2xl mb-6">Projects</h2>
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectCard key={project.title} {...project} />
+          ))}
+        </ul>
+      </section>
+
+      <section id="publications" className="scroll-mt-20 mt-16">
+        <h2 className="text-2xl mb-2">Publications</h2>
+        <ul className="divide-y divide-base-300">
+          {publications.map((publication) => (
+            <Publication key={publication.title} {...publication} />
+          ))}
+        </ul>
+      </section>
+
+      <section id="articles" className="scroll-mt-20 mt-16">
+        <h2 className="text-2xl mb-6">Articles</h2>
+        <ul className="grid gap-6 md:grid-cols-2">
+          {articles.map((article) => (
+            <ArticleCard key={article.title} {...article} />
+          ))}
+        </ul>
+      </section>
+    </Page>
+  )
+}
+
+export default Portfolio
